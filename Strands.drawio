@@ -1,0 +1,73 @@
+<mxfile host="Electron">
+  <diagram name="Arquitectura" id="9_YYuLgoRi3yNDW-tkZN">
+    <mxGraphModel dx="1703" dy="557" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-16" vertex="1" parent="1" value="AWS Lambda" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=top;align=right;spacingRight=16;spacingTop=11;fontSize=16;fontStyle=1;fontColor=#9A4700;strokeColor=#D77A28;fillColor=none;dashed=1;">
+          <mxGeometry x="245" y="144" width="490" height="318" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-6" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=0;entryX=0;entryY=0.45;" target="jH9Quk9kyVBjPe20MXA8-2" value="Lee y guarda&lt;br&gt;el historial">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="305" y="34" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-7" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="jH9Quk9kyVBjPe20MXA8-5" value="Pregunta e historial&lt;br&gt;/ respuesta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-1" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#ED7100;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=14;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.lambda;labelPerimeter=1;" value="Handler de Python" vertex="1">
+          <mxGeometry height="60" width="60" x="275" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-2" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#C925D1;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=14;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.dynamodb;labelPerimeter=1;" value="DynamoDB&lt;br&gt;&lt;b&gt;agent-sessions&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="60" x="477" y="7" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-3" parent="1" style="sketch=0;points=[[0,0,0],[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0,0],[0,1,0],[0.25,1,0],[0.5,1,0],[0.75,1,0],[1,1,0],[0,0.25,0],[0,0.5,0],[0,0.75,0],[1,0.25,0],[1,0.5,0],[1,0.75,0]];outlineConnect=0;fontColor=#232F3E;fillColor=#01A88D;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=14;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.bedrock;labelPerimeter=1;" value="Amazon Bedrock&lt;br&gt;&lt;b&gt;Nova Lite&lt;/b&gt;" vertex="1">
+          <mxGeometry height="60" width="60" x="1008" y="251" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-8" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="jH9Quk9kyVBjPe20MXA8-3" value="Mensajes, solicitudes de&lt;br&gt;herramientas y respuesta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-13" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=1;exitY=0.82;entryX=0;entryY=0.5;" target="jH9Quk9kyVBjPe20MXA8-12" value="&lt;b&gt;http_request&lt;/b&gt;&lt;br&gt;Pronóstico">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="307" />
+              <mxPoint x="790" y="424" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-15" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="jH9Quk9kyVBjPe20MXA8-14" value="flight_search">
+          <mxGeometry relative="1" as="geometry">
+            </mxGeometry>
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;spacing=8;fillColor=#EAF2F8;strokeColor=#53758F;fontColor=#172B3A;" value="&lt;b&gt;Agente Strands&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="187" x="512" y="241" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-10" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="jH9Quk9kyVBjPe20MXA8-1" value="Pregunta y&lt;br&gt;respuesta">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;spacing=8;fillColor=#F6F8FA;strokeColor=#6B7785;fontColor=#172B3A;" value="&lt;b&gt;Usuario&lt;/b&gt;&lt;br&gt;AWS CLI" vertex="1">
+          <mxGeometry height="76" width="130" x="0" y="243" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;spacing=8;fillColor=#F6F8FA;strokeColor=#6B7785;fontColor=#172B3A;" value="&lt;b&gt;National Weather Service&lt;/b&gt;" vertex="1">
+          <mxGeometry height="59" width="196" x="940" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;spacing=8;fillColor=#EAF2F8;strokeColor=#53758F;fontColor=#172B3A;" value="&lt;b&gt;Catálogo de vuelos&lt;/b&gt;&lt;br&gt;Datos de ejemplo en Python" vertex="1">
+          <mxGeometry height="58" width="201" x="505" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=15;spacing=8;fillColor=#F6F8FA;strokeColor=#6B7785;fontColor=#172B3A;" value="&lt;b&gt;Bedrock Knowledge Base&lt;/b&gt;&lt;br&gt;Catálogo de operadores" vertex="1">
+          <mxGeometry height="68" width="196" x="940" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="jH9Quk9kyVBjPe20MXA8-18" edge="1" parent="1" source="jH9Quk9kyVBjPe20MXA8-5" target="jH9Quk9kyVBjPe20MXA8-17" value="&lt;b&gt;retrieve&lt;/b&gt;&lt;br&gt;Consulta y fragmentos" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;jettySize=auto;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=13;strokeWidth=1.5;endArrow=classic;endFill=1;startArrow=classic;startFill=1;exitX=1;exitY=0.18;entryX=0;entryY=0.5;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="255" />
+              <mxPoint x="790" y="152" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
