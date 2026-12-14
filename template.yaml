@@ -17,7 +17,7 @@ Resources:
       Environment:
         Variables:
           SESSIONS_TABLE: !Ref SessionsTable
-          KNOWLEDGE_BASE_ID: ""  # Will be  updated later
+          KNOWLEDGE_BASE_ID: ""  # Will be updated later
       Policies:
         - AmazonBedrockFullAccess
         - DynamoDBCrudPolicy:
