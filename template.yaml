@@ -2,6 +2,11 @@ AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
 Description: Strands Travel Agent Lambda Function
 
+Parameters:
+  KnowledgeBaseId:
+    Type: String
+    Description: Bedrock Knowledge Base ID
+
 Globals:
   Function:
     Timeout: 300
@@ -17,7 +22,7 @@ Resources:
       Environment:
         Variables:
           SESSIONS_TABLE: !Ref SessionsTable
-          KNOWLEDGE_BASE_ID: ""  # Will be updated later
+          KNOWLEDGE_BASE_ID: !Ref KnowledgeBaseId
       Policies:
         - AmazonBedrockFullAccess
         - DynamoDBCrudPolicy:

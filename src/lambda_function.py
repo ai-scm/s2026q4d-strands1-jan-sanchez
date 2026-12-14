@@ -1,5 +1,5 @@
 from strands import Agent, tool
-from strands.vended_tools import http_request
+from strands.vended_tools.http_request import http_request
 from typing import Dict, Any
 import boto3
 import os
@@ -41,32 +41,48 @@ def flight_search(city: str) -> dict:
     """
     flights = {
         "Atlanta": [
-            "AnyCompany01 Airlines",
-            "AnyCompany09 Airlines"
-        ],
-        "Seattle": [
-            "AnyCompany05 Airlines",
-            "AnyCompany02 Airlines"
-        ],
-        "New York": [
-            "AnyCompany03 Airlines",
-            "AnyCompany08 Airlines"
+        "AnyCompany 1 Airlines",
+        "AnyCompany 2 Airlines"
+    ],
+    "Seattle": [
+        "AnyCompany 1 Airlines",
+        "AnyCompany 3 Airlines"
+    ],
+    "New York": [
+        "AnyCompany 1 Airlines",
+        "AnyCompany 4"
         ]
     }
     return flights[city]
 
+@tool
+def retrieve(text: str) -> str:
+    """Find documented tour operators and activities in the Bedrock knowledge base.
+
+    Args:
+        text: Search query describing the destination or activity.
+    """
+    knowledge_base_id = os.environ["KNOWLEDGE_BASE_ID"]
+    bedrock = boto3.client("bedrock-agent-runtime")
+    response = bedrock.retrieve(
+        knowledgeBaseId=knowledge_base_id,
+        retrievalQuery={"text": text},
+    )
+    snippets = [
+        result.get("content", {}).get("text")
+        for result in response.get("retrievalResults", [])
+    ]
+    return "\n\n".join(snippet for snippet in snippets if snippet) or "No tour operator information found."
+
+
 def handler(event: Dict[str, Any], _context) -> str:
-    # Get session history
     session_history = get_session_history(event["user"]["session_id"])
     travel_agent = Agent(
         model="us.amazon.nova-lite-v1:0",
         system_prompt=TRAVEL_AGENT_PROMPT,
-        tools=[flight_search, http_request],
+        tools=[flight_search, http_request, retrieve],
         messages=session_history
     )
-
     response = travel_agent(event.get('prompt'))
-
-    # Update session history
     update_session_history(event["user"]["session_id"], travel_agent.   messages)
     return str(response)
