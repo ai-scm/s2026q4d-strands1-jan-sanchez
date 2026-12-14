@@ -1,16 +1,7 @@
 from strands import Agent, tool
+from strands.vended_tools import http_request
 from typing import Dict, Any
-
-# Define a travel-focused system prompt
-TRAVEL_AGENT_PROMPT = """You are a travel assistant that can help customers book their travel. 
-
-If a customer wants to book their travel, assist them with flight options for their destination.
-
-Use the flight_search tool to provide flight carrier choices for their destination.
-
-Provide the users with a friendly customer support response that includes available flights for their destination.
-
-"""
+from travel_agent_prompt import TRAVEL_AGENT_PROMPT
 
 @tool
 def flight_search(city: str) -> dict:
@@ -36,13 +27,13 @@ def flight_search(city: str) -> dict:
     return flights[city]
 
 
-# The handler function signature `def handler   (event, context)` is what Lambda
+# The handler function signature `def handler(event,context)` is what Lambda
 # looks for when invoking your function.
 def handler(event: Dict[str, Any], _context) -> str:
     travel_agent = Agent(
         model="us.amazon.nova-lite-v1:0",
         system_prompt=TRAVEL_AGENT_PROMPT,
-        tools=[flight_search],
+        tools=[flight_search, http_request]
     )
 
     response = travel_agent(event.get('prompt'))
